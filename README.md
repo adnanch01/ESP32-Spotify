@@ -1,6 +1,6 @@
 # Spotify now-playing remote — ESP32 CYD (2.8", 240x320)
 
-Shows album art, title, artist and progress; touch buttons for previous / play-pause / next, tap the progress bar to seek, drag the bottom bar for volume. Audio plays on whatever device Spotify is using (phone, PC, speaker) — the ESP32 is the remote. Controls need **Spotify Premium**.
+Dark Spotify-style landscape UI: album art, title, artist, active device, progress bar (tap to seek), prev / play-pause / next, shuffle and repeat (off / all / one) toggles, and a volume slider. The progress bar takes its colour from the album cover. Audio plays on whatever device Spotify is using (phone, PC, speaker) — the ESP32 is the remote. Controls need **Spotify Premium**.
 
 ## Setup
 1. **Spotify app**: https://developer.spotify.com/dashboard → Create app. Add Redirect URI `http://127.0.0.1:8888/callback`. Copy the Client ID.

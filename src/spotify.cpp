@@ -124,6 +124,8 @@ ApiResult getPlayback(Playback& out) {
   filter["is_playing"] = true;
   filter["progress_ms"] = true;
   filter["device"]["volume_percent"] = true;
+  filter["shuffle_state"] = true;
+  filter["repeat_state"] = true;
   JsonObject item = filter["item"].to<JsonObject>();
   item["id"] = true;
   item["name"] = true;
@@ -147,6 +149,9 @@ ApiResult getPlayback(Playback& out) {
   out.progressMs = doc["progress_ms"] | 0;
   out.durationMs = doc["item"]["duration_ms"] | 0;
   out.volume = doc["device"]["volume_percent"] | -1;
+  out.shuffle = doc["shuffle_state"] | false;
+  String rep = doc["repeat_state"] | "off";
+  out.repeat = rep == "context" ? 1 : rep == "track" ? 2 : 0;
   out.trackId = doc["item"]["id"].as<String>();
   out.title = doc["item"]["name"].as<String>();
   out.artist = doc["item"]["artists"][0]["name"] | (const char*)(doc["item"]["show"]["name"] | "");
@@ -171,6 +176,11 @@ ApiResult setVolume(int percent) {
   return command("PUT", "/v1/me/player/volume?volume_percent=" + String(constrain(percent, 0, 100)));
 }
 ApiResult seek(uint32_t ms) { return command("PUT", "/v1/me/player/seek?position_ms=" + String(ms)); }
+ApiResult setShuffle(bool on) { return command("PUT", String("/v1/me/player/shuffle?state=") + (on ? "true" : "false")); }
+ApiResult setRepeat(uint8_t mode) {
+  const char* s = mode == 1 ? "context" : mode == 2 ? "track" : "off";
+  return command("PUT", String("/v1/me/player/repeat?state=") + s);
+}
 uint32_t retryAfterMs() { return retryAfter; }
 
 }  // namespace Spotify

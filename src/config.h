@@ -18,12 +18,11 @@
 #define TOUCH_INVERT_Y 0
 
 // ---- Display ----
-#define EPAPER_THEME 1       // 1 = paper-white, black ink, dithered art; 0 = dark Spotify look
 #define BACKLIGHT_PIN 21
 #define DISPLAY_ROTATION 1   // 1 = landscape 320x240 (3 = landscape flipped 180 degrees)
 #define BACKLIGHT_FULL 255
 #define BACKLIGHT_DIM 25
-#define DIM_AFTER_MS 45000
+#define DIM_AFTER_MS 0       // 0 = screen always on at full brightness; otherwise dim after this many ms idle
 
 // ---- Spotify polling ----
 #define POLL_INTERVAL_MS 3000

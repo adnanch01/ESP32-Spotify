@@ -53,9 +53,11 @@ bool draw(const String& url) {
     while (scale < 8 && w / scale > UI::ART_BOX) scale *= 2;
     TJpgDec.setJpgScale(scale);
     UI::clearArt();
+    UI::beginArt();
     int x = UI::ART_CENTER_X - (w / scale) / 2;
     int y = UI::ART_Y + (UI::ART_BOX - h / scale) / 2;
     ok = TJpgDec.drawJpg(x, y, buf, len) == 0;
+    UI::endArt();
   }
   free(buf);
   return ok;

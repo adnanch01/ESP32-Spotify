@@ -4,6 +4,7 @@
 #include <XPT2046_Touchscreen.h>
 
 #include "art.h"
+#include "lyrics.h"
 #include "config.h"
 #include "secrets.h"
 #include "spotify.h"
@@ -107,10 +108,14 @@ void poll() {
     if (pb.trackId != shownTrack) {
       shownTrack = pb.trackId;
       UI::setTrack(pb);
+      Lyrics::clear();
+      UI::setLyric("");
       Art::draw(pb.artUrl);
+      Lyrics::fetch(pb.artist, pb.title, pb.durationMs);
       UI::setProgress(pb.progressMs, pb.durationMs);
     }
     UI::setPlaying(pb.playing);
+    UI::setModes(pb.shuffle, pb.repeat);
     if (pb.volume >= 0 && !draggingVolume) UI::setVolume(pb.volume);
   } else if (r == ApiResult::NoContent) {
     pollInterval = POLL_INTERVAL_MS * 2;
@@ -151,6 +156,16 @@ void onDown(int x, int y) {
       handleResult(wantPlay ? Spotify::play() : Spotify::pause());
       break;
     }
+    case UI::Hit::Shuffle:
+      pb.shuffle = !pb.shuffle;
+      UI::setModes(pb.shuffle, pb.repeat);
+      handleResult(Spotify::setShuffle(pb.shuffle));
+      break;
+    case UI::Hit::Repeat:
+      pb.repeat = (pb.repeat + 1) % 3;  // off -> all -> one -> off
+      UI::setModes(pb.shuffle, pb.repeat);
+      handleResult(Spotify::setRepeat(pb.repeat));
+      break;
     case UI::Hit::Next: handleResult(Spotify::next()); break;
     case UI::Hit::Prev: handleResult(Spotify::previous()); break;
     case UI::Hit::Seek:
@@ -230,9 +245,11 @@ void loop() {
   if (now - lastTickAt >= 250 && pb.active) {
     lastTickAt = now;
     UI::setProgress(currentProgress(), pb.durationMs);
+    if (Lyrics::available()) UI::setLyric(Lyrics::lineAt(currentProgress() + 300));
+    else UI::setLyric("No synced lyrics", true);
   }
 
-  if (!dimmed && now - lastTouchAt > DIM_AFTER_MS) {
+  if (DIM_AFTER_MS > 0 && !dimmed && now - lastTouchAt > DIM_AFTER_MS) {
     dimmed = true;
     UI::setBacklight(BACKLIGHT_DIM);
   }
