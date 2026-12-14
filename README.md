@@ -17,3 +17,5 @@ Dark Spotify-style landscape UI: album art, title, artist, active device, progre
 - Non-Latin characters in titles show as `?` (built-in fonts are ASCII).
 - TLS uses `setInsecure()` (no certificate check); pin Spotify's root CA if that matters to you.
 - The first tap after the screen dims only wakes it.
+
+
