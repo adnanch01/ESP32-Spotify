@@ -1,4 +1,4 @@
-# Spotify now-playing remote — ESP32 CYD (2.8", 240x320)
+# Spotify now-playing remote - ESP32 CYD (2.8", 240x320)
 
 Dark Spotify-style landscape UI: album art, title, artist, active device, progress bar (tap to seek), prev / play-pause / next, shuffle and repeat (off / all / one) toggles, and a volume slider. The progress bar takes its colour from the album cover. Audio plays on whatever device Spotify is using (phone, PC, speaker) — the ESP32 is the remote. Controls need **Spotify Premium**.
 
